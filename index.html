@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi Porra · Mundial 2026</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mi Porra">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <h1 id="pageTitle">🏆 Mi Porra</h1>
+  <div class="sub" id="pageSub">Mundial 2026 · Winamax &amp; bet365</div>
+  <div class="bunting" id="bunting">🇲🇽 🇧🇷 🇦🇷 🇪🇸 🇫🇷 🇵🇹 🇩🇪 🇳🇱 🏴󠁧󠁢󠁥󠁮󠁧󠁿 🇲🇦 🇹🇷 🇧🇪 ⚽</div>
+  <div class="scoreboard" id="scoreboard"></div>
+</header>
+
+<main>
+  <section id="view-inicio" class="view active">
+    <div class="group-label">Casas de apuestas</div>
+
+    <div class="casa-card" data-goto="winamax">
+      <div class="casa-badge winamax">W</div>
+      <div class="casa-info">
+        <div class="name">Winamax</div>
+        <div class="stats" id="wStats">—</div>
+        <div class="pot" id="wPot">—</div>
+      </div>
+      <div class="casa-chev">&rsaquo;</div>
+    </div>
+
+    <div class="casa-card" data-goto="bet365">
+      <div class="casa-badge bet365">365</div>
+      <div class="casa-info">
+        <div class="name">bet365</div>
+        <div class="stats" id="bStats">—</div>
+        <div class="pot" id="bPot">—</div>
+      </div>
+      <div class="casa-chev">&rsaquo;</div>
+    </div>
+
+    <div class="group-label">Próximos partidos a marcar</div>
+    <div class="bet-card">
+      <div class="sel-list" id="upcomingList" style="border-top:none;"></div>
+    </div>
+
+    <div class="reset-row">
+      <button class="reset-btn" id="resetBtn">Reiniciar todos los estados</button>
+    </div>
+  </section>
+
+  <section id="view-winamax" class="view">
+    <div id="winamaxBets"></div>
+  </section>
+
+  <section id="view-bet365" class="view">
+    <div id="bet365Bets"></div>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button class="tab active" data-view="inicio"><span class="icon">🏠</span>Inicio</button>
+  <button class="tab" data-view="winamax"><span class="icon">⚡</span>Winamax</button>
+  <button class="tab" data-view="bet365"><span class="icon">🕐</span>bet365</button>
+</nav>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  const casaWinamax = DATA.find(c=>c.casa==="Winamax");
+  const casaBet365  = DATA.find(c=>c.casa==="bet365");
+
+  function paintBets(){
+    document.getElementById("winamaxBets").innerHTML = casaWinamax.apuestas.map(renderBetCard).join("");
+    document.getElementById("bet365Bets").innerHTML  = casaBet365.apuestas.map(renderBetCard).join("");
+    wireSegControls(refreshHeader);
+  }
+
+  const VIEWS = {
+    inicio: {
+      title: "🏆 Mi Porra",
+      sub: "Mundial 2026 · Winamax &amp; bet365",
+      bunting: true,
+      stats: ()=> globalStats()
+    },
+    winamax: {
+      title: '<span class="casa-badge-sm winamax">W</span> Winamax',
+      sub: "7 apuestas combinadas · Mundial 2026",
+      bunting: false,
+      stats: ()=> casaStats(casaWinamax)
+    },
+    bet365: {
+      title: '<span class="casa-badge-sm bet365">365</span> bet365',
+      sub: "7 apuestas combinadas · Mundial 2026",
+      bunting: false,
+      stats: ()=> casaStats(casaBet365)
+    }
+  };
+
+  let currentView = "inicio";
+
+  function fillCasaCard(prefix, casaObj){
+    const s = casaStats(casaObj);
+    document.getElementById(prefix+"Stats").textContent =
+      `${s.total} apuestas · ${s.live} en juego · ${s.won}G / ${s.lost}P`;
+    document.getElementById(prefix+"Pot").textContent =
+      `Potencial en juego: ${s.potential.toFixed(2)} €`;
+  }
+
+  function refreshHeader(){
+    const v = VIEWS[currentView];
+    document.getElementById("pageTitle").innerHTML = v.title;
+    document.getElementById("pageSub").innerHTML = v.sub;
+    document.getElementById("bunting").style.display = v.bunting ? "block" : "none";
+    document.getElementById("scoreboard").innerHTML = scoreboardHTML(v.stats());
+  }
+
+  function refreshInicio(){
+    fillCasaCard("w", casaWinamax);
+    fillCasaCard("b", casaBet365);
+    document.getElementById("upcomingList").innerHTML = upcomingHTML();
+  }
+
+  function switchView(name){
+    currentView = name;
+    document.querySelectorAll(".view").forEach(el=>el.classList.remove("active"));
+    document.getElementById("view-"+name).classList.add("active");
+    document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active", t.dataset.view===name));
+    refreshHeader();
+    if(name==="inicio") refreshInicio();
+    window.scrollTo(0,0);
+  }
+
+  document.querySelectorAll(".tab").forEach(t=>{
+    t.addEventListener("click", ()=> switchView(t.dataset.view));
+  });
+  document.querySelectorAll(".casa-card[data-goto]").forEach(c=>{
+    c.addEventListener("click", ()=> switchView(c.dataset.goto));
+  });
+
+  // initial paint
+  paintBets();
+  refreshInicio();
+  refreshHeader();
+
+  wireReset("resetBtn", ()=>{
+    paintBets();
+    refreshInicio();
+    refreshHeader();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Space+Mono:wght@700&display=swap');
+
+:root{
+  --bg:#000000;
+  --pitch:#0b3d2e;
+  --pitch-2:#0e4a37;
+  --card:#1c1c1e;
+  --sep:rgba(255,255,255,0.08);
+  --label:#ffffff;
+  --label2:#98989d;
+  --label3:#6c6c70;
+  --green:#30d158;
+  --red:#ff453a;
+  --gold:#ffd60a;
+  --seg-bg:rgba(118,118,128,0.24);
+  --seg-active:#48484a;
+  --radius:14px;
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body{ margin:0; padding:0; }
+body{
+  background:var(--bg);
+  color:var(--label);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+a{ color:inherit; text-decoration:none; }
+
+/* ---------- NAVBAR ---------- */
+.navbar{
+  position:sticky; top:0; z-index:30;
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 26px, transparent 26px 52px),
+    linear-gradient(180deg, var(--pitch-2) 0%, var(--pitch) 100%);
+  padding: calc(env(safe-area-inset-top) + 16px) 18px 14px;
+  border-bottom:1px solid rgba(0,0,0,0.4);
+}
+.navbar h1{
+  font-family:'Oswald',sans-serif;
+  font-weight:700;
+  font-size:1.6rem;
+  letter-spacing:0.03em;
+  text-transform:uppercase;
+  margin:0;
+  display:flex; align-items:center; gap:10px;
+  color:var(--gold);
+}
+.navbar .sub{
+  font-size:0.78rem;
+  color:rgba(255,255,255,0.65);
+  margin-top:4px;
+  font-weight:500;
+}
+.bunting{
+  margin-top:10px;
+  font-size:1.05rem;
+  letter-spacing:3px;
+  white-space:nowrap;
+  overflow:hidden;
+  opacity:0.85;
+}
+
+.casa-badge-sm{
+  width:30px; height:30px; border-radius:8px;
+  display:inline-flex; align-items:center; justify-content:center;
+  font-family:'Oswald',sans-serif; font-weight:700; font-size:0.85rem;
+  color:#fff; flex-shrink:0;
+}
+.casa-badge-sm.winamax{ background:#C8102E; }
+.casa-badge-sm.bet365{ background:#024731; color:#9CFF57; }
+
+/* ---------- SCOREBOARD ---------- */
+.scoreboard{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:8px;
+  margin-top:14px;
+}
+.cell{
+  background:rgba(0,0,0,0.28);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:10px;
+  padding:9px 4px;
+  text-align:center;
+}
+.cell .num{ font-family:'Space Mono',monospace; font-weight:700; font-size:1.3rem; color:var(--label); }
+.cell .lbl{ font-size:0.6rem; text-transform:uppercase; letter-spacing:0.07em; color:rgba(255,255,255,0.6); margin-top:3px; }
+.cell.live .num{ color:var(--gold); }
+.cell.win .num{ color:var(--green); }
+.cell.lose .num{ color:var(--red); }
+
+/* ---------- MAIN ---------- */
+main{
+  padding:16px 14px calc(96px + env(safe-area-inset-bottom));
+}
+.view{ display:none; }
+.view.active{ display:block; }
+.group-label{
+  font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em;
+  color:var(--label2); padding:0 6px 8px; margin-top:20px; font-weight:600;
+}
+.group-label:first-of-type{ margin-top:4px; }
+
+/* ---------- CASA CARD (index) ---------- */
+.casa-card{
+  display:flex; align-items:center; gap:14px;
+  background:var(--card); border:1px solid var(--sep);
+  border-radius:var(--radius); padding:16px; margin-bottom:12px;
+  cursor:pointer;
+}
+.casa-card:active, .tab:active{ opacity:0.7; }
+.casa-badge{
+  width:48px; height:48px; border-radius:13px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Oswald',sans-serif; font-weight:700; font-size:1.1rem; color:#fff;
+}
+.casa-badge.winamax{ background:linear-gradient(160deg,#E8243F,#9E0E26); }
+.casa-badge.bet365{ background:linear-gradient(160deg,#03764A,#024731); color:#9CFF57; }
+.casa-info{ flex:1; min-width:0; }
+.casa-info .name{ font-weight:700; font-size:1.05rem; }
+.casa-info .stats{ font-family:'Space Mono',monospace; font-size:0.73rem; color:var(--label2); margin-top:4px; }
+.casa-info .pot{ font-size:0.78rem; color:var(--gold); margin-top:3px; font-weight:600; }
+.casa-chev{ font-size:1.3rem; color:var(--label3); flex-shrink:0; }
+
+/* ---------- BET CARD ---------- */
+.bet-card{
+  background:var(--card); border:1px solid var(--sep);
+  border-radius:var(--radius); overflow:hidden; margin-bottom:12px;
+}
+.bet-summary{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:13px 14px; cursor:pointer; list-style:none;
+}
+.bet-summary::-webkit-details-marker{ display:none; }
+.bet-summary::marker{ content:none; }
+.bet-summary .info{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+.bet-summary .name{ font-weight:600; font-size:0.93rem; line-height:1.3; }
+.bet-summary .meta{ font-family:'Space Mono',monospace; font-size:0.71rem; color:var(--label2); }
+.bet-summary .meta b{ color:var(--gold); }
+
+.status-pill{
+  font-family:'Oswald',sans-serif; font-weight:600; font-size:0.6rem;
+  letter-spacing:0.08em; text-transform:uppercase;
+  padding:5px 10px; border-radius:20px; flex-shrink:0;
+}
+.status-pill.en_curso{ background:rgba(255,214,10,0.15); color:var(--gold); }
+.status-pill.ganada{ background:rgba(48,209,88,0.15); color:var(--green); }
+.status-pill.perdida{ background:rgba(255,69,58,0.15); color:var(--red); }
+
+.chev{ color:var(--label3); font-size:1rem; transition:transform 0.2s ease; }
+details[open] > .bet-summary .chev{ transform:rotate(90deg); }
+
+/* ---------- SELECTIONS ---------- */
+.sel-list{ border-top:1px solid var(--sep); }
+.sel-row{ padding:11px 14px; border-bottom:1px solid var(--sep); }
+.sel-row:last-child{ border-bottom:none; }
+.sel-text{ font-size:0.85rem; line-height:1.45; margin-bottom:9px; }
+.sel-meta{
+  font-family:'Space Mono',monospace; font-size:0.67rem; color:var(--label2);
+  margin-left:6px; white-space:nowrap;
+}
+.segctrl{ display:flex; background:var(--seg-bg); border-radius:9px; padding:2px; gap:2px; }
+.segctrl button{
+  flex:1; border:none; background:transparent; color:var(--label2);
+  font-weight:600; font-size:0.7rem; padding:7px 4px; border-radius:7px;
+  font-family:inherit;
+}
+.segctrl button.active.pendiente{ background:var(--seg-active); color:#fff; }
+.segctrl button.active.ganada{ background:var(--green); color:#04280f; }
+.segctrl button.active.perdida{ background:var(--red); color:#330a06; }
+
+/* ---------- UPCOMING ---------- */
+.upcoming-row{
+  display:flex; align-items:center; gap:10px; padding:11px 14px;
+  border-bottom:1px solid var(--sep);
+}
+.upcoming-row:last-child{ border-bottom:none; }
+.upcoming-date{
+  font-family:'Space Mono',monospace; font-size:0.68rem; color:var(--gold);
+  background:rgba(255,214,10,0.12); border-radius:6px; padding:4px 7px; flex-shrink:0;
+}
+.upcoming-text{ font-size:0.82rem; line-height:1.4; flex:1; }
+.upcoming-casa{
+  font-family:'Oswald',sans-serif; font-size:0.62rem; font-weight:700;
+  color:var(--label2); flex-shrink:0; letter-spacing:0.04em;
+}
+.empty{ padding:18px 14px; text-align:center; color:var(--label2); font-size:0.85rem; }
+
+/* ---------- RESET ---------- */
+.reset-row{ text-align:center; margin-top:24px; }
+.reset-btn{
+  background:rgba(255,255,255,0.06); border:1px solid var(--sep);
+  color:var(--label2); font-size:0.74rem; padding:10px 18px;
+  border-radius:10px; font-family:inherit;
+}
+
+/* ---------- TAB BAR ---------- */
+.tabbar{
+  position:fixed; bottom:0; left:0; right:0; z-index:30;
+  display:flex;
+  background:rgba(20,20,22,0.86);
+  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--sep);
+  padding:8px 0 calc(env(safe-area-inset-bottom) + 6px);
+}
+.tab{
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:3px;
+  color:var(--label3); font-size:0.65rem; font-weight:600;
+  background:none; border:none; padding:0; margin:0; font-family:inherit; cursor:pointer;
+}
+.tab .icon{ font-size:1.35rem; line-height:1; }
+.tab.active{ color:var(--green); }
